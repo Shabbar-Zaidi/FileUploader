@@ -19,7 +19,7 @@ export const registerUser = async (req, res) => {
       otp,
       otpExpires: Date.now() + 10 * 60 * 1000, // 10 minutes
     });
-    await sendOtpMail(email, otp, name);
+    // await sendOtpMail(email, otp, name);
     res.status(201).json({
       message: "OTP sent to your email",
       userId: user._id,

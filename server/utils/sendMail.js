@@ -2,18 +2,18 @@ import nodemailer from "nodemailer";
 
 // console.log(process.env.EMAIL_PASS)
 export const sendOtpMail = async (email, otp, name) => {
-    const transporter = nodemailer.createTransport({
-        service: "gmail",
-        auth: {
-            user: process.env.EMAIL,
-            pass: process.env.EMAIL_PASS
-        }
-    })
-    await transporter.sendMail({
-        from: `"FileUploader Support" <${process.env.EMAIL}>`,
-        to: email,
-        subject: `${name}, your pin is ${otp}. Please confirm your email address.`,
-        html: `
+  const transporter = nodemailer.createTransport({
+    service: "gmail",
+    auth: {
+      user: process.env.EMAIL,
+      pass: process.env.EMAIL_PASS,
+    },
+  });
+  await transporter.sendMail({
+    from: `"FileUploader Support" <${process.env.EMAIL}>`,
+    to: email,
+    subject: `${name}, your pin is ${otp}. Please confirm your email address.`,
+    html: `
 <div style="max-width:520px;margin:0 auto;font-family:Arial,Helvetica,sans-serif;
 background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb">
   <div style="background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:20px;text-align:center;color:white">
@@ -47,6 +47,6 @@ background:#ffffff;border-radius:10px;overflow:hidden;border:1px solid #e5e7eb">
     </p>
   </div>
 </div>
-`
-    })
-}
+`,
+  });
+};
